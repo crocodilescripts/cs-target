@@ -1,0 +1,36 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: "Bahnschrift", "Segoe UI", sans-serif; user-select: none; }
+:root { --teal: #19d3c5; --glow: rgba(25, 211, 197, .55); --ink: rgba(2, 14, 16, .86); --on: #020e10; --text: #eef6f5; --eye: 4.6vh; --size: 1.5vh; }
+body { width: 100vw; height: 100vh; overflow: hidden; background: transparent; }
+[hidden] { display: none !important; }
+
+#reticle { position: fixed; left: 50%; top: 50%; width: var(--eye); height: var(--eye); transform: translate(-50%, -50%); animation: pop .22s cubic-bezier(.2, 1.4, .4, 1); }
+#reticle svg { width: 100%; height: 100%; fill: none; overflow: visible; filter: drop-shadow(0 0 .4vh #000); }
+#reticle * { transform-origin: 50px 50px; transition: stroke .2s, fill .2s, transform .25s, opacity .2s; }
+.orbit { stroke: rgba(220, 235, 235, .35); stroke-width: 1.5; stroke-dasharray: 3 9; animation: spin 14s linear infinite; }
+.arc { stroke: var(--teal); stroke-width: 2.5; stroke-dasharray: 26 24.3; stroke-linecap: round; opacity: 0; transform: scale(1.35); }
+.eye { stroke: #dfe9e9; stroke-width: 3; }
+.pupil { fill: #dfe9e9; }
+.found .orbit { stroke: var(--glow); }
+.found .arc { opacity: 1; transform: scale(1); animation: spin 3.5s linear infinite reverse; }
+.found .eye { stroke: var(--teal); }
+.found .pupil { fill: var(--teal); transform: scale(1.35); }
+.found #reticle svg { filter: drop-shadow(0 0 .8vh var(--glow)); }
+
+#options { position: fixed; left: calc(50% + 3.4vh); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: .8vh; }
+button { display: flex; align-items: center; gap: 1.1vh; border: 0; background: none; color: var(--text); font-size: var(--size); font-weight: 600; letter-spacing: .03em; text-align: left; text-shadow: 0 .1vh .4vh #000, 0 0 .2vh #000; animation: slide .28s cubic-bezier(.2, .9, .3, 1) backwards; transition: color .15s, transform .15s; }
+.icon { display: grid; place-items: center; width: 3.8vh; height: 4.2vh; flex: none; background: var(--ink); color: var(--teal); font-size: 1.6vh; text-shadow: none; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background .15s, color .15s; }
+.focus button { cursor: pointer; }
+.focus button:hover { color: var(--teal); transform: translateX(.6vh); }
+.focus button:hover .icon { background: var(--teal); color: var(--on); }
+
+#hints, #hints * { font-family: "Segoe UI", sans-serif; }
+#hints { position: fixed; left: 50%; top: 3vh; transform: translateX(-50%); display: flex; align-items: center; gap: 1vh; white-space: nowrap; color: #9aa9a9; font-size: 1.2vh; letter-spacing: .2em; text-shadow: 0 0 4px #000; }
+.cap { padding: .3vh .8vh; border: 1px solid rgba(220, 230, 230, .55); border-radius: .5vh; background: rgba(1, 12, 13, .6); color: #e8f1ec; letter-spacing: 0; }
+#hints i { width: 1px; height: 2vh; background: rgba(220, 230, 230, .3); }
+.mouse { width: 1.5vh; height: 2.2vh; fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: 1.6; }
+.mouse .on { fill: var(--teal); stroke: none; }
+#root:not(.found) #hints { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } }
+@keyframes slide { from { opacity: 0; transform: translateX(-1.6vh); } }
