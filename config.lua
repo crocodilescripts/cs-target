@@ -1,5 +1,5 @@
 -- CS Target by Crocodile Scripts (byCrocodile) - https://cs-script-s.tebex.store
--- Free to use and modify (MIT licence, see LICENSE). Keep this credit.
+-- Free to use and modify (CC BY-NC 4.0, see LICENSE). Keep this credit. Not for sale.
 
 Config = {}
 

@@ -1,11 +1,11 @@
 -- CS Target by Crocodile Scripts (byCrocodile) - https://cs-script-s.tebex.store
--- Free to use and modify (MIT licence, see LICENSE). Keep this credit.
+-- Free to use and modify (CC BY-NC 4.0, see LICENSE). Keep this credit. Not for sale.
 fx_version 'cerulean'                      -- FiveM manifest version
 game 'gta5'                                -- GTA V only
 lua54 'yes'                                -- Lua 5.4
 
 author 'byCrocodile'                       -- author
-license 'MIT'
+license 'CC-BY-NC-4.0'
 description 'CS Target'                    -- name shown in the server list
 version '1.0.1'                            -- script version
 
