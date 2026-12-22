@@ -7,7 +7,7 @@ lua54 'yes'                                -- Lua 5.4
 author 'byCrocodile'                       -- author
 license 'CC-BY-NC-4.0'
 description 'CS Target'                    -- name shown in the server list
-version '1.0.2'                            -- script version
+version '1.0.3'                            -- script version
 
 provide 'qb-target'                        -- scripts that call exports['qb-target'] keep working
 provide 'ox_target'                        -- scripts that call exports.ox_target keep working
@@ -23,6 +23,7 @@ client_scripts {
     'config_targets.lua'                   -- your own target options
 }
 
+nui_callback_strict_mode 'true'
 ui_page 'html/index.html'                  -- eye and option list
 
 escrow_ignore {
