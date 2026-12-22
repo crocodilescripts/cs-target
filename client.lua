@@ -228,10 +228,22 @@ local function nearBone(entity, bones_, coords)
     return false
 end
 
+local reported = {}
+
+local function safe(o, fn, ...)
+    local ok, result = pcall(fn, ...)
+    if ok then return result end
+    if not reported[o] then
+        reported[o] = true
+        print(('^1[cs-target]^7 %s: %s'):format(tostring(o.owner or o.label), tostring(result)))
+    end
+    return false
+end
+
 local function interactable(o, entity, distance)
     if not o.canInteract then return true end
-    if o.ox then return o.canInteract(entity, distance, aim, o.name) end
-    return o.canInteract(entity, distance, o)
+    if o.ox then return safe(o, o.canInteract, entity, distance, aim, o.name) end
+    return safe(o, o.canInteract, entity, distance, o)
 end
 
 local function permitted(o, entity, distance, data)
@@ -367,9 +379,9 @@ RegisterNUICallback('select', function(data, cb)
         end
         info.entity, info.coords, info.distance = entity, aim, aimDistance
         if o.onSelect then
-            o.onSelect(info)
+            safe(o, o.onSelect, info)
         elseif o.export then
-            exports[o.owner][o.export](nil, info)
+            safe(o, function() exports[o.owner][o.export](nil, info) end)
         elseif o.event then
             TriggerEvent(o.event, info)
         elseif o.serverEvent then
@@ -380,7 +392,7 @@ RegisterNUICallback('select', function(data, cb)
         end
         return
     end
-    if o.action then return o.action(entity) end
+    if o.action then return safe(o, o.action, entity) end
     if not o.event then return end
     local args = {}
     for k, v in pairs(o) do

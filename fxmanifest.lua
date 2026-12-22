@@ -7,7 +7,7 @@ lua54 'yes'                                -- Lua 5.4
 author 'byCrocodile'                       -- author
 license 'CC-BY-NC-4.0'
 description 'CS Target'                    -- name shown in the server list
-version '1.0.1'                            -- script version
+version '1.0.2'                            -- script version
 
 provide 'qb-target'                        -- scripts that call exports['qb-target'] keep working
 provide 'ox_target'                        -- scripts that call exports.ox_target keep working
@@ -32,5 +32,7 @@ escrow_ignore {
 }
 
 files {
-    'html/*'                               -- interface files
+    'html/*',                              -- interface files
+    'html/fa/css/*.css',                   -- icons (Font Awesome Free)
+    'html/fa/webfonts/*.woff2'             -- icon fonts
 }
