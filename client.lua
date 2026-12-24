@@ -323,16 +323,18 @@ local function close()
     SendNUIMessage({ action = 'close' })
 end
 
+local BLOCKED = { 24, 25, 37, 140, 141, 142, 257, 263 }
+
 local function open()
     if active or not allowed or IsPauseMenuActive() or IsNuiFocused() then return end
     active = true
     SendNUIMessage({ action = 'open', text = Locales[Config.Locale], theme = theme })
 
     CreateThread(function()
-        local next, last = 0, ''
+        local next, last, me = 0, '', PlayerId()
         while active do
-            DisablePlayerFiring(PlayerId(), true)
-            for _, control in ipairs({ 24, 25, 37, 140, 141, 142, 257, 263 }) do DisableControlAction(0, control, true) end
+            DisablePlayerFiring(me, true)
+            for i = 1, #BLOCKED do DisableControlAction(0, BLOCKED[i], true) end
             if not focus then
                 if GetGameTimer() >= next then
                     next = GetGameTimer() + 100
@@ -369,7 +371,7 @@ end)
 
 RegisterNUICallback('select', function(data, cb)
     cb('ok')
-    local o, entity = shown[data.index], target
+    local o, entity = type(data) == 'table' and shown[data.index], target
     close()
     if not o or not interactable(o, entity, aimDistance) then return end
     if o.ox then
